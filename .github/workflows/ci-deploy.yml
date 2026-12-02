@@ -97,6 +97,9 @@ jobs:
           [ "$(project_ref "$SUPABASE_URL")" != "$(project_ref "$PROD_SUPABASE_URL")" ] || fail "Staging points at the production Supabase project."
           case "$SUPABASE_DB_URL" in *"$(project_ref "$PROD_SUPABASE_URL")"*) fail "STAGING_DB_URL points at the production database.";; esac
 
+      - name: Wake staging if Supabase paused it
+        run: bash scripts/devops/wake.sh
+
       - name: Database migrations
         run: bash scripts/devops/migrate.sh
 

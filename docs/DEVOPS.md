@@ -157,7 +157,7 @@ The Azure DevOps nightly `rtc-platform-drift` pipeline fails if anything in Azur
 
 - **GitHub Actions:** within the free minutes for private repos at current volume.
 - **Azure DevOps:** one free hosted job once the grant is approved.
-- **Supabase staging:** free; it pauses after a week idle and the next deploy wakes it.
+- **Supabase staging:** free; Supabase pauses it after a week without activity, and the staging job restores it automatically before deploying (a few minutes extra).
 - **Azure Static Web App:** Free plan.
 - **Backup storage:** geo-redundant Cool/Cold storage for a few GB is a few rand a month.
 - **Budget alert:** set at R500/month (80% actual, 100% forecast), in `rtc-platform/infra/main.bicepparam`.
