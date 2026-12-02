@@ -20,7 +20,7 @@ if [ "${AZ_LOGIN:-}" = success ] && [ -n "${BACKUP_STORAGE_ACCOUNT:-}" ]; then
 else RESULT[azure]="not configured"; fi
 
 # 2. Private GitHub repo: one orphan branch per backup, so history never piles up; old branches deleted.
-if [ -n "${BACKUP_REPO:-}" ] && [ -n "${BACKUP_REPO_KEY:-}" ]; then
+if [ -n "${BACKUP_REPO:-}" ] && { [ -n "${BACKUP_REPO_TOKEN:-}" ] || [ -n "${BACKUP_REPO_KEY:-}" ]; }; then
   if bash "$HERE/ship-github.sh" "$KIND"; then RESULT[github]=ok; else RESULT[github]=FAILED; fi
 else RESULT[github]="not configured"; fi
 

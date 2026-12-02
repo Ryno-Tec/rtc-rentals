@@ -30,6 +30,7 @@ env:
   BACKUP_SP_DRIVE_ID: ${{ vars.BACKUP_SP_DRIVE_ID }}
   BACKUP_REPO: ${{ vars.BACKUP_REPO }}
   BACKUP_REPO_KEY: ${{ secrets.BACKUP_REPO_KEY }}
+  BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
 
 jobs:
   database:
