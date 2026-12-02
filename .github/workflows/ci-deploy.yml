@@ -145,7 +145,7 @@ jobs:
       RTC_OZOW_IS_TEST: ${{ vars.RTC_OZOW_IS_TEST }}
       BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
       KHAPHELA_KEY: ${{ secrets.KHAPHELA_KEY }}
-      AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+      AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT || secrets.BACKUP_AGE_RECIPIENT }}
     steps:
       - uses: actions/checkout@v4
 
