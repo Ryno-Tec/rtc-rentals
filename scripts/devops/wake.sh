@@ -6,8 +6,13 @@ source "$(dirname "$0")/lib.sh"
 [ -n "${SUPABASE_ACCESS_TOKEN:-}" ] || { warn "SUPABASE_ACCESS_TOKEN not set; can't check whether staging is paused."; exit 0; }
 REF="$(project_ref "${SUPABASE_URL:?SUPABASE_URL missing}")"
 API="https://api.supabase.com/v1/projects/$REF"
-status() { curl -sS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "$API" | jq -r '.status // "UNKNOWN"'; }
+status() { curl -sS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "$API" > /tmp/wake.json || true; jq -r '.status // "UNKNOWN"' /tmp/wake.json 2>/dev/null || echo UNKNOWN; }
 s="$(status)"; echo "Staging project $REF: $s"
+if [ "$s" = UNKNOWN ]; then
+  # The access token can't see this project (wrong token, or a project in another Supabase organisation).
+  warn "Couldn't read the staging project's status from Supabase: $(head -c 300 /tmp/wake.json). Carrying on; if staging is paused, restore it in the dashboard."
+  exit 0
+fi
 case "$s" in
   ACTIVE_HEALTHY) exit 0;;
   INACTIVE|PAUSED)
