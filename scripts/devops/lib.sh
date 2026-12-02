@@ -18,6 +18,13 @@ install_pg17() {
   export PATH="/usr/lib/postgresql/17/bin:$PATH"
 }
 
+# Latest age from its GitHub releases: keys made by current age-keygen are post-quantum (age1pq…),
+# which the older age in Ubuntu's packages can't encrypt to.
 install_age() {
-  command -v age >/dev/null || { sudo apt-get install -y -qq age >/dev/null; }
+  [ -x /usr/local/bin/age ] && return
+  local tag; tag="$(curl -sSL -o /dev/null -w '%{url_effective}' https://github.com/FiloSottile/age/releases/latest | sed 's#.*/tag/##')"
+  [ -n "$tag" ] || fail "Couldn't find the latest age release."
+  curl -sSL "https://github.com/FiloSottile/age/releases/download/$tag/age-$tag-linux-amd64.tar.gz" | tar -xz -C /tmp
+  sudo install -m 755 /tmp/age/age /tmp/age/age-keygen /usr/local/bin/
+  echo "age $(/usr/local/bin/age --version)"
 }
